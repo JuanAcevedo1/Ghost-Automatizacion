@@ -1,7 +1,20 @@
 
 // Agrega aquí la lógica de flujos
 
-const estados = {};
+const fs = require('fs');
+const path = require('path');
+
+const estadosFile = path.join(__dirname, '..', 'data', 'estados.json');
+
+// Cargar estados desde archivo
+let estados = {};
+try {
+  if (fs.existsSync(estadosFile)) {
+    estados = JSON.parse(fs.readFileSync(estadosFile, 'utf8'));
+  }
+} catch (e) {
+  console.log('Error cargando estados:', e.message);
+}
 
 const nombre = process.env.CONSULTORIO_NOMBRE;
 const direccion = process.env.CONSULTORIO_DIRECCION;
@@ -66,6 +79,11 @@ function obtenerFlujo(clave, datos = {}) {
 
 function guardarEstado(numero, estado, datos = {}) {
   estados[numero] = { estado, datos };
+  try {
+    fs.writeFileSync(estadosFile, JSON.stringify(estados, null, 2));
+  } catch (e) {
+    console.log('Error guardando estados:', e.message);
+  }
 }
 
 function obtenerEstado(numero) {

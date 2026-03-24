@@ -1,4 +1,3 @@
-// Aquí puedes agregar tu código principal
 
 require('dotenv').config();
 const { Client, LocalAuth } = require('whatsapp-web.js');
@@ -8,7 +7,17 @@ const { iniciarRecordatorios } = require('./src/recordatorios');
 
 const client = new Client({
   authStrategy: new LocalAuth(),
-  puppeteer: { args: ['--no-sandbox'] }
+  puppeteer: {
+    executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-gpu',
+      '--no-first-run',
+      '--single-process'
+    ]
+  }
 });
 
 client.on('qr', (qr) => {

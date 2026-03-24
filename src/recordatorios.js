@@ -4,12 +4,14 @@
 
 const cron = require('node-cron');
 const fs = require('fs');
+const path = require('path');
 
 function iniciarRecordatorios(client) {
   // Corre todos los días a las 5pm
   cron.schedule('0 17 * * *', async () => {
     try {
-      const citas = JSON.parse(fs.readFileSync('./data/citas.json'));
+      const citasFile = path.join(__dirname, '..', 'data', 'citas.json');
+      const citas = JSON.parse(fs.readFileSync(citasFile, 'utf8'));
       const manana = new Date();
       manana.setDate(manana.getDate() + 1);
       const fechaManana = manana.toISOString().split('T')[0];
@@ -27,9 +29,9 @@ Le recordamos su cita mañana *${cita.horaFormateada}*
           cita.recordatorioEnviado = true;
         }
       }
-      fs.writeFileSync('./data/citas.json', JSON.stringify(citas, null, 2));
+      fs.writeFileSync(citasFile, JSON.stringify(citas, null, 2));
     } catch (e) {
-      console.log('Error recordatorios:', e.message);
+      console.log('Error en recordatorios:', e.message);
     }
   });
   console.log('Recordatorios automáticos activados');
